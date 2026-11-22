@@ -139,6 +139,6 @@ public class AuthRepository {
         if (answers == null) {
             return;
         }
-        userRepository.saveTargetMinutes(userId, answers.dailyMinutes);
+        userRepository.saveTargetWords(userId, answers.dailyWords);
     }
 }

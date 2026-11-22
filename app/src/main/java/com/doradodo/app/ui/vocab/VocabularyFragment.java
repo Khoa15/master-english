@@ -2,11 +2,14 @@ package com.doradodo.app.ui.vocab;
 
 import android.content.Context;
 import android.graphics.Color;
+import android.os.Build;
 import android.os.Bundle;
 import android.view.Gravity;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 
@@ -29,10 +32,15 @@ import dagger.hilt.android.AndroidEntryPoint;
 @AndroidEntryPoint
 public class VocabularyFragment extends DsFragment {
 
+    private static final int GOAL_BLUE = 0xFF1CB0F6;
+    private static final int GOAL_SHADOW = 0x401CAFF7;
+
     private Ui.Screen screen;
     private TextView streakText;
     private SwipeRefreshLayout refresh;
     private VocabViewModel viewModel;
+    @Nullable private VocabViewModel.Library current;
+    @Nullable private VocabViewModel.DailyGoal goal;
 
     @Nullable
     @Override
@@ -69,8 +77,15 @@ public class VocabularyFragment extends DsFragment {
             streakText.setText(getString(R.string.vocab_streak, n));
         });
         viewModel.library().observe(getViewLifecycleOwner(), library -> {
+            current = library;
             bind(library);
             PullToRefresh.finish(refresh, true, null);
+        });
+        viewModel.dailyGoal().observe(getViewLifecycleOwner(), g -> {
+            goal = g;
+            if (current != null) {
+                bind(current);
+            }
         });
     }
 
@@ -119,6 +134,10 @@ public class VocabularyFragment extends DsFragment {
         Ui.add(reviewBody, reviewNow, 14);
         body.addView(review, Ui.matchWidth());
 
+        if (goal != null) {
+            Ui.add(body, goalCard(c, goal), 12);
+        }
+
         if (library.packs.isEmpty()) {
             return;
         }
@@ -152,9 +171,56 @@ public class VocabularyFragment extends DsFragment {
         packsHeader.addView(Ui.text(c, c.getString(R.string.vocab_word_packs), 18, 700, Ui.INK), Ui.weight(1f));
         packsHeader.addView(seeAll(c));
         Ui.add(body, packsHeader, 22);
-        for (int i = 0; i < Math.min(3, library.packs.size()); i++) {
-            Ui.add(body, packCard(c, library.packs.get(i)), 12);
+        // Grid: 2 columns, 1 row.
+        LinearLayout packsRow = Ui.row(c);
+        packsRow.setBaselineAligned(false);
+        packsRow.setWeightSum(2f);
+        for (int i = 0; i < Math.min(2, library.packs.size()); i++) {
+            LinearLayout.LayoutParams p = new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.MATCH_PARENT, 1f);
+            if (i == 1) {
+                p.leftMargin = Ui.dp(c, 8);
+            }
+            packsRow.addView(packCard(c, library.packs.get(i)), p);
         }
+        Ui.add(body, packsRow, 12);
+    }
+
+    /** Today's study minutes against the daily target, under the review card. */
+    private View goalCard(Context c, VocabViewModel.DailyGoal goal) {
+        LinearLayout card = Ui.column(c);
+        card.setBackground(Ui.shape(c, GOAL_BLUE, 22));
+        card.setElevation(Ui.dp(c, 4));
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
+            card.setOutlineSpotShadowColor(GOAL_SHADOW);
+        }
+        card.setPadding(Ui.dp(c, 18), Ui.dp(c, 18), Ui.dp(c, 18), Ui.dp(c, 31));
+
+        LinearLayout top = Ui.row(c);
+        top.setGravity(Gravity.CENTER_VERTICAL);
+        FrameLayout badge = new FrameLayout(c);
+        badge.setBackground(Ui.shape(c, 0x40FFFFFF, 26));
+        badge.addView(Ui.icon(c, R.drawable.ic_ds_target, 24, Color.WHITE),
+                new FrameLayout.LayoutParams(Ui.dp(c, 24), Ui.dp(c, 24), Gravity.CENTER));
+        top.addView(badge, new LinearLayout.LayoutParams(Ui.dp(c, 52), Ui.dp(c, 52)));
+
+        LinearLayout texts = Ui.column(c);
+        TextView label = Ui.text(c, c.getString(R.string.vocab_daily_goal), 13, 600, 0xE6FFFFFF);
+        label.setLetterSpacing(0.08f);
+        texts.addView(label, Ui.wrap());
+        texts.addView(Ui.text(c, c.getString(R.string.vocab_goal_words, goal.words, goal.targetWords),
+                24, 700, Color.WHITE), Ui.wrap());
+        LinearLayout.LayoutParams tp = Ui.weight(1f);
+        tp.leftMargin = Ui.dp(c, 15);
+        top.addView(texts, tp);
+
+        top.addView(Ui.icon(c, R.drawable.ic_ds_chevron, 20, Color.WHITE));
+        card.addView(top, Ui.matchWidth());
+
+        View bar = Ui.progress(c, goal.percent(), Color.WHITE);
+        bar.setBackground(Ui.shape(c, 0x59FFFFFF, 999));
+        bar.setLayoutParams(new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, Ui.dp(c, 10)));
+        Ui.add(card, bar, 12);
+        return card;
     }
 
     private TextView seeAll(Context c) {
@@ -205,19 +271,20 @@ public class VocabularyFragment extends DsFragment {
         card.addView(content, Ui.matchWidth());
         card.setClickable(true);
         card.setOnClickListener(v -> go(R.id.action_vocab_to_pack, packArgs(pack.id)));
-        LinearLayout top = Ui.row(c);
-        top.addView(Ui.text(c, pack.title, 16, 700, Ui.INK), Ui.weight(1f));
-        top.addView(Ui.text(c, c.getString(R.string.vocab_learned_of, pack.learned, pack.total()), 12, 400, Ui.MUTED), Ui.wrap());
-        content.addView(top, Ui.matchWidth());
+        // Two cards share a row, so the title, count and chips each get their own line.
+        TextView title = Ui.text(c, pack.title, 16, 700, Ui.INK);
+        title.setMaxLines(2);
+        content.addView(title, Ui.matchWidth());
+        Ui.add(content, Ui.text(c, c.getString(R.string.vocab_learned_of, pack.learned, pack.total()), 12, 400, Ui.MUTED), 4);
         Ui.add(content, Ui.progress(c, pack.percent(), tone[0]), 10);
         LinearLayout chips = Ui.row(c);
-        for (int i = 0; i < Math.min(2, pack.words.size()); i++) {
+        for (int i = 0; i < Math.min(1, pack.words.size()); i++) {
             LinearLayout.LayoutParams p = Ui.wrap();
             p.rightMargin = Ui.dp(c, 6);
             chips.addView(Ui.pill(c, pack.words.get(i).term, tone[1], tone[2], 12), p);
         }
-        if (pack.total() > 2) {
-            chips.addView(Ui.pill(c, c.getString(R.string.vocab_more, pack.total() - 2), Ui.CHIP, Ui.MUTED, 12), Ui.wrap());
+        if (pack.total() > 1) {
+            chips.addView(Ui.pill(c, c.getString(R.string.vocab_more, pack.total() - 1), Ui.CHIP, Ui.MUTED, 12), Ui.wrap());
         }
         Ui.add(content, chips, 12);
         return card;

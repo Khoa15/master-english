@@ -14,7 +14,8 @@ public class OnboardingAnswers {
     public String role = "Student";
     public String ageRange = "25 - 34";
     public String goal = "Advance my career";
-    public int dailyMinutes = 20;
+    /** Daily goal in words; the same setting as Settings, Profile and the Vocabulary card. */
+    public int dailyWords = 10;
     public List<String> skills = new ArrayList<>(List.of("Vocabulary", "Listening", "Speaking"));
     public String job = "Software and IT";
 }

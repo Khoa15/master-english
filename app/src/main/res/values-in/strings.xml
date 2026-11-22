@@ -34,9 +34,7 @@
     <string name="onboard_goal_travel">Bepergian dengan percaya diri</string>
     <string name="onboard_goal_chat">Mengobrol dengan teman dan keluarga</string>
     <string name="onboard_time_title">Berapa lama waktu yang bisa kamu luangkan tiap hari?</string>
-    <string name="onboard_time_body">Sepuluh menit sehari pun cepat menumpuk.</string>
-    <string name="onboard_time_45">45 menit atau lebih</string>
-    <string name="onboard_minutes_format">%1$d menit</string>
+    <string name="onboard_time_body">Bahkan sepuluh kata sehari akan cepat bertambah.</string>
     <string name="onboard_skills_title">Keterampilan apa yang ingin kamu asah?</string>
     <string name="onboard_skills_body">Pilih hingga tiga. Kamu bisa mengubahnya nanti.</string>
     <string name="onboard_skill_grammar">Tata bahasa</string>
@@ -82,9 +80,6 @@
     <string name="sync_failed">Gagal menyinkronkan. Periksa koneksi lalu coba lagi.</string>
     <string name="profile_notification_denied">Izinkan notifikasi untuk menerima pengingat.</string>
     <string name="profile_reminder_time_title">Pilih waktu pengingat</string>
-    <string name="profile_minutes_5">5 mnt</string>
-    <string name="profile_minutes_10">10 mnt</string>
-    <string name="profile_minutes_15">15 mnt</string>
     <string name="settings_title">Pengaturan</string>
     <string name="settings_section_reminders">Pengingat dan suara</string>
     <string name="settings_section_account">Akun</string>
@@ -361,9 +356,6 @@
     <string name="an_top_level">Level tertinggi</string>
     <string name="auth_invalid_email">Masukkan alamat email yang valid</string>
     <string name="auth_short_password">Kata sandi minimal 6 karakter</string>
-    <string name="onboard_time_10">10 menit</string>
-    <string name="onboard_time_20">20 menit</string>
-    <string name="onboard_time_30">30 menit</string>
     <string name="prof_time_zone">Zona waktu</string>
     <string name="prof_tz_pick">Pilih zona waktu</string>
     <string name="prof_tz_auto">Otomatis (perangkat)</string>
@@ -464,4 +456,17 @@
     <plurals name="plural_stars">
         <item quantity="other">%1$d bintang</item>
     </plurals>
+    <string name="vocab_goal_words">%1$d / %2$d kata</string>
+    <string name="goal_words_format">%1$d kata</string>
+    <string name="profile_words_5">5 kata</string>
+    <string name="profile_words_10">10 kata</string>
+    <string name="profile_words_15">15 kata</string>
+    <string name="onboard_words_5">5 kata</string>
+    <string name="onboard_words_10">10 kata</string>
+    <string name="onboard_words_15">15 kata</string>
+    <string name="onboard_words_20">20 kata</string>
+    <string name="onboard_words_25">25 kata</string>
+    <string name="onboard_words_30">30 kata</string>
+    <string name="onboard_words_35">35 kata</string>
+    <string name="onboard_words_40">40 kata</string>
 </resources>

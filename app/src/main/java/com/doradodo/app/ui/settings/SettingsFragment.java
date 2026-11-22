@@ -17,6 +17,7 @@ import androidx.fragment.app.Fragment;
 import androidx.lifecycle.ViewModelProvider;
 import androidx.navigation.fragment.NavHostFragment;
 
+import com.google.android.material.chip.Chip;
 import com.google.android.material.timepicker.MaterialTimePicker;
 import com.google.android.material.timepicker.TimeFormat;
 import com.doradodo.app.R;
@@ -40,8 +41,6 @@ import dagger.hilt.android.AndroidEntryPoint;
 /** Settings page opened from Profile: reminders, learning goals, AI Agent connection, sync and sign-out. */
 @AndroidEntryPoint
 public class SettingsFragment extends Fragment {
-
-    private static final int[] TARGET_MINUTES = {5, 10, 15};
 
     @Inject
     AppPreferences preferences;
@@ -88,11 +87,13 @@ public class SettingsFragment extends Fragment {
         binding.soundSwitch.setOnCheckedChangeListener(this::onSoundToggled);
         binding.notifSwitch.setOnCheckedChangeListener(this::onNotificationsToggled);
         binding.reminderTimeButton.setOnClickListener(v -> pickReminderTime());
-        binding.minutesGroup.addOnButtonCheckedListener((group, checkedId, isChecked) -> {
-            if (!isChecked || bindingSettings || currentSettings == null) {
+        buildGoalChips();
+        binding.minutesGroup.setOnCheckedStateChangeListener((group, checkedIds) -> {
+            if (bindingSettings || currentSettings == null || checkedIds.isEmpty()) {
                 return;
             }
-            currentSettings.targetLearningMinutes = minutesFor(checkedId);
+            Chip chip = group.findViewById(checkedIds.get(0));
+            currentSettings.targetLearningWords = (Integer) chip.getTag();
             save();
         });
 
@@ -117,7 +118,12 @@ public class SettingsFragment extends Fragment {
         bindingSettings = true;
         binding.soundSwitch.setChecked(settings.soundFxEnabled);
         binding.notifSwitch.setChecked(settings.notificationsEnabled);
-        binding.minutesGroup.check(checkedIdFor(settings.targetLearningMinutes));
+        for (int i = 0; i < binding.minutesGroup.getChildCount(); i++) {
+            Chip chip = (Chip) binding.minutesGroup.getChildAt(i);
+            if ((Integer) chip.getTag() == settings.targetLearningWords) {
+                binding.minutesGroup.check(chip.getId());
+            }
+        }
         binding.reminderTimeButton.setText(getString(R.string.profile_reminder_time,
                 settings.dailyReminderTime.substring(0, 5)));
         bindingSettings = false;
@@ -185,18 +191,16 @@ public class SettingsFragment extends Fragment {
         }
     }
 
-    private static int minutesFor(int checkedId) {
-        if (checkedId == R.id.profileMin5) {
-            return TARGET_MINUTES[0];
+    /** One single-choice chip per daily word goal; the goal itself is kept in the chip's tag. */
+    private void buildGoalChips() {
+        for (int words : UserSettingsEntity.WORD_GOALS) {
+            Chip chip = new Chip(requireContext());
+            chip.setId(View.generateViewId());
+            chip.setCheckable(true);
+            chip.setTag(words);
+            chip.setText(getString(R.string.goal_words_format, words));
+            binding.minutesGroup.addView(chip);
         }
-        return checkedId == R.id.profileMin15 ? TARGET_MINUTES[2] : TARGET_MINUTES[1];
-    }
-
-    private static int checkedIdFor(int minutes) {
-        if (minutes <= TARGET_MINUTES[0]) {
-            return R.id.profileMin5;
-        }
-        return minutes >= TARGET_MINUTES[2] ? R.id.profileMin15 : R.id.profileMin10;
     }
 
     @Override

@@ -34,9 +34,7 @@
     <string name="onboard_goal_travel">Viajar con confianza</string>
     <string name="onboard_goal_chat">Hablar con amigos y familia</string>
     <string name="onboard_time_title">¿Cuánto tiempo puedes dedicar cada día?</string>
-    <string name="onboard_time_body">Incluso diez minutos al día suman rápido.</string>
-    <string name="onboard_time_45">45 minutos o más</string>
-    <string name="onboard_minutes_format">%1$d minutos</string>
+    <string name="onboard_time_body">Incluso diez palabras al día suman mucho.</string>
     <string name="onboard_skills_title">¿Qué habilidades quieres desarrollar?</string>
     <string name="onboard_skills_body">Elige hasta tres. Puedes cambiarlo más tarde.</string>
     <string name="onboard_skill_grammar">Gramática</string>
@@ -82,9 +80,6 @@
     <string name="sync_failed">No se pudo sincronizar. Revisa tu conexión e inténtalo de nuevo.</string>
     <string name="profile_notification_denied">Permite las notificaciones para recibir recordatorios.</string>
     <string name="profile_reminder_time_title">Elige la hora del recordatorio</string>
-    <string name="profile_minutes_5">5 min</string>
-    <string name="profile_minutes_10">10 min</string>
-    <string name="profile_minutes_15">15 min</string>
     <string name="settings_title">Ajustes</string>
     <string name="settings_section_reminders">Recordatorios y sonido</string>
     <string name="settings_section_account">Cuenta</string>
@@ -361,9 +356,6 @@
     <string name="an_top_level">Nivel máximo</string>
     <string name="auth_invalid_email">Introduce un correo válido</string>
     <string name="auth_short_password">La contraseña debe tener al menos 6 caracteres</string>
-    <string name="onboard_time_10">10 minutos</string>
-    <string name="onboard_time_20">20 minutos</string>
-    <string name="onboard_time_30">30 minutos</string>
     <string name="prof_time_zone">Zona horaria</string>
     <string name="prof_tz_pick">Elige la zona horaria</string>
     <string name="prof_tz_auto">Automática (dispositivo)</string>
@@ -470,4 +462,17 @@
         <item quantity="many">%1$d de estrellas</item>
         <item quantity="other">%1$d estrellas</item>
     </plurals>
+    <string name="vocab_goal_words">%1$d / %2$d palabras</string>
+    <string name="goal_words_format">%1$d palabras</string>
+    <string name="profile_words_5">5 palabras</string>
+    <string name="profile_words_10">10 palabras</string>
+    <string name="profile_words_15">15 palabras</string>
+    <string name="onboard_words_5">5 palabras</string>
+    <string name="onboard_words_10">10 palabras</string>
+    <string name="onboard_words_15">15 palabras</string>
+    <string name="onboard_words_20">20 palabras</string>
+    <string name="onboard_words_25">25 palabras</string>
+    <string name="onboard_words_30">30 palabras</string>
+    <string name="onboard_words_35">35 palabras</string>
+    <string name="onboard_words_40">40 palabras</string>
 </resources>

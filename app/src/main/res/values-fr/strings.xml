@@ -34,9 +34,7 @@
     <string name="onboard_goal_travel">Voyager en confiance</string>
     <string name="onboard_goal_chat">Discuter avec amis et famille</string>
     <string name="onboard_time_title">Combien de temps pouvez-vous y consacrer chaque jour ?</string>
-    <string name="onboard_time_body">Même dix minutes par jour s\'additionnent vite.</string>
-    <string name="onboard_time_45">45 minutes ou plus</string>
-    <string name="onboard_minutes_format">%1$d minutes</string>
+    <string name="onboard_time_body">Même dix mots par jour, ça s\'accumule vite.</string>
     <string name="onboard_skills_title">Quelles compétences voulez-vous développer ?</string>
     <string name="onboard_skills_body">Choisissez-en jusqu\'à trois. Vous pourrez changer plus tard.</string>
     <string name="onboard_skill_grammar">Grammaire</string>
@@ -82,9 +80,6 @@
     <string name="sync_failed">Synchronisation impossible. Vérifiez votre connexion et réessayez.</string>
     <string name="profile_notification_denied">Autorisez les notifications pour recevoir des rappels.</string>
     <string name="profile_reminder_time_title">Choisissez l\'heure du rappel</string>
-    <string name="profile_minutes_5">5 min</string>
-    <string name="profile_minutes_10">10 min</string>
-    <string name="profile_minutes_15">15 min</string>
     <string name="settings_title">Réglages</string>
     <string name="settings_section_reminders">Rappels et son</string>
     <string name="settings_section_account">Compte</string>
@@ -361,9 +356,6 @@
     <string name="an_top_level">Niveau maximal</string>
     <string name="auth_invalid_email">Saisissez une adresse e-mail valide</string>
     <string name="auth_short_password">Le mot de passe doit comporter au moins 6 caractères</string>
-    <string name="onboard_time_10">10 minutes</string>
-    <string name="onboard_time_20">20 minutes</string>
-    <string name="onboard_time_30">30 minutes</string>
     <string name="prof_time_zone">Fuseau horaire</string>
     <string name="prof_tz_pick">Choisir le fuseau horaire</string>
     <string name="prof_tz_auto">Automatique (appareil)</string>
@@ -470,4 +462,17 @@
         <item quantity="many">%1$d d\'étoiles</item>
         <item quantity="other">%1$d étoiles</item>
     </plurals>
+    <string name="vocab_goal_words">%1$d / %2$d mots</string>
+    <string name="goal_words_format">%1$d mots</string>
+    <string name="profile_words_5">5 mots</string>
+    <string name="profile_words_10">10 mots</string>
+    <string name="profile_words_15">15 mots</string>
+    <string name="onboard_words_5">5 mots</string>
+    <string name="onboard_words_10">10 mots</string>
+    <string name="onboard_words_15">15 mots</string>
+    <string name="onboard_words_20">20 mots</string>
+    <string name="onboard_words_25">25 mots</string>
+    <string name="onboard_words_30">30 mots</string>
+    <string name="onboard_words_35">35 mots</string>
+    <string name="onboard_words_40">40 mots</string>
 </resources>

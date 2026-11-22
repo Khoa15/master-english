@@ -252,13 +252,21 @@ public abstract class DatabaseModule {
         }
     };
 
+    /** The daily goal becomes a word count (shared by Settings, Profile and the Vocabulary card). */
+    static final Migration MIGRATION_9_10 = new Migration(9, 10) {
+        @Override
+        public void migrate(SupportSQLiteDatabase db) {
+            db.execSQL("ALTER TABLE `user_settings` ADD COLUMN `target_learning_words` INTEGER NOT NULL DEFAULT 10");
+        }
+    };
+
     @Provides
     @Singleton
     static AppDatabase provideDatabase(@ApplicationContext Context context) {
         return Room.databaseBuilder(context, AppDatabase.class, AppDatabase.NAME)
                 // No destructive fallback: a version bump without a migration must fail loudly in development
                 // instead of silently wiping the learner's progress. Add a Migration for every new version.
-                .addMigrations(MIGRATION_1_2, MIGRATION_2_3, MIGRATION_3_4, MIGRATION_4_5, MIGRATION_5_6, MIGRATION_6_7, MIGRATION_7_8, MIGRATION_8_9)
+                .addMigrations(MIGRATION_1_2, MIGRATION_2_3, MIGRATION_3_4, MIGRATION_4_5, MIGRATION_5_6, MIGRATION_6_7, MIGRATION_7_8, MIGRATION_8_9, MIGRATION_9_10)
                 .build();
     }
 

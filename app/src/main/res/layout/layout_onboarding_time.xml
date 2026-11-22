@@ -34,35 +34,67 @@
             app:singleSelection="true">
 
             <com.google.android.material.button.MaterialButton
+                android:id="@+id/min5"
+                style="@style/Widget.Onboarding.Option"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="12dp"
+                android:text="@string/onboard_words_5" />
+
+            <com.google.android.material.button.MaterialButton
                 android:id="@+id/min10"
                 style="@style/Widget.Onboarding.Option"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-            android:layout_marginBottom="12dp"
-                android:text="@string/onboard_time_10" />
+                android:layout_marginBottom="12dp"
+                android:text="@string/onboard_words_10" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/min15"
+                style="@style/Widget.Onboarding.Option"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="12dp"
+                android:text="@string/onboard_words_15" />
 
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/min20"
                 style="@style/Widget.Onboarding.Option"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-            android:layout_marginBottom="12dp"
-                android:text="@string/onboard_time_20" />
+                android:layout_marginBottom="12dp"
+                android:text="@string/onboard_words_20" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/min25"
+                style="@style/Widget.Onboarding.Option"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="12dp"
+                android:text="@string/onboard_words_25" />
 
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/min30"
                 style="@style/Widget.Onboarding.Option"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-            android:layout_marginBottom="12dp"
-                android:text="@string/onboard_time_30" />
+                android:layout_marginBottom="12dp"
+                android:text="@string/onboard_words_30" />
 
             <com.google.android.material.button.MaterialButton
-                android:id="@+id/min45"
+                android:id="@+id/min35"
                 style="@style/Widget.Onboarding.Option"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="@string/onboard_time_45" />
+                android:layout_marginBottom="12dp"
+                android:text="@string/onboard_words_35" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/min40"
+                style="@style/Widget.Onboarding.Option"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/onboard_words_40" />
         </com.google.android.material.button.MaterialButtonToggleGroup>
 
     </LinearLayout>

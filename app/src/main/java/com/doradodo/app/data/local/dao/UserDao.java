@@ -55,6 +55,9 @@ public interface UserDao {
     @Query("UPDATE user_settings SET target_learning_minutes = :minutes WHERE user_id = :userId")
     int setTargetLearningMinutes(String userId, int minutes);
 
+    @Query("UPDATE user_settings SET target_learning_words = :words WHERE user_id = :userId")
+    int setTargetLearningWords(String userId, int words);
+
     @Query("SELECT * FROM user_settings WHERE user_id = :userId LIMIT 1")
     UserSettingsEntity getSettings(String userId);
 

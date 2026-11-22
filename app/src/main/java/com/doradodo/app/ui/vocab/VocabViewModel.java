@@ -2,10 +2,12 @@ package com.doradodo.app.ui.vocab;
 
 import androidx.annotation.Nullable;
 import androidx.lifecycle.LiveData;
+import androidx.lifecycle.MediatorLiveData;
 import androidx.lifecycle.MutableLiveData;
 import androidx.lifecycle.ViewModel;
 
 import com.doradodo.app.data.local.entity.UserEntity;
+import com.doradodo.app.data.local.entity.UserSettingsEntity;
 import com.doradodo.app.data.local.entity.PackEntity;
 import com.doradodo.app.data.local.entity.PackWordEntity;
 import com.doradodo.app.data.local.entity.WordProgressEntity;
@@ -157,11 +159,33 @@ public class VocabViewModel extends ViewModel {
         }
     }
 
+    /** Words reviewed today against the daily word target. */
+    public static final class DailyGoal {
+        public final int words;
+        public final int targetWords;
+
+        DailyGoal(int words, int targetWords) {
+            this.words = words;
+            this.targetWords = targetWords;
+        }
+
+        /** 0..100, how much of today's target is done. */
+        public int percent() {
+            return targetWords <= 0 ? 0 : Math.min(100, words * 100 / targetWords);
+        }
+    }
+
+    private static final int DAILY_TARGET_WORDS = UserSettingsEntity.DEFAULT_TARGET_WORDS;
+
     private final String userId;
     private final WordRepository wordRepository;
     private final ProgressRepository progressRepository;
     private final UserRepository userRepository;
     private final MutableLiveData<Library> library = new MutableLiveData<>();
+    private final MediatorLiveData<DailyGoal> dailyGoal = new MediatorLiveData<>();
+    private Integer targetWords;
+    private int wordsToday;
+    private boolean libraryLoaded;
 
     @Inject
     public VocabViewModel(AppPreferences preferences, WordRepository wordRepository,
@@ -170,10 +194,30 @@ public class VocabViewModel extends ViewModel {
         this.wordRepository = wordRepository;
         this.progressRepository = progressRepository;
         this.userRepository = userRepository;
+        // The goal is the learner's setting (Settings and Profile edit the same value), so the card follows it.
+        dailyGoal.addSource(userRepository.observeSettings(userId), s -> {
+            targetWords = s == null ? DAILY_TARGET_WORDS : s.targetLearningWords;
+            publishGoal();
+        });
+        dailyGoal.addSource(library, lib -> {
+            wordsToday = lib == null ? 0 : lib.wordsToday;
+            libraryLoaded = lib != null;
+            publishGoal();
+        });
+    }
+
+    private void publishGoal() {
+        if (targetWords != null && libraryLoaded) {
+            dailyGoal.setValue(new DailyGoal(wordsToday, targetWords));
+        }
     }
 
     public LiveData<Library> library() {
         return library;
+    }
+
+    public LiveData<DailyGoal> dailyGoal() {
+        return dailyGoal;
     }
 
     public LiveData<UserEntity> user() {

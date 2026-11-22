@@ -39,4 +39,11 @@ public class UserSettingsEntity {
     public String displayLanguage = "en";
     @ColumnInfo(name = "target_learning_minutes")
     public int targetLearningMinutes = 15;
+    /** Daily goal in words, shown in Settings, Profile and the Vocabulary card. Must be a multiple of 5 in (0, 100). */
+    @ColumnInfo(name = "target_learning_words", defaultValue = "10")
+    public int targetLearningWords = DEFAULT_TARGET_WORDS;
+
+    /** The daily word goals a learner can pick, shared by Settings, Profile and onboarding. */
+    public static final int[] WORD_GOALS = {5, 10, 15, 20, 25, 30, 35, 40};
+    public static final int DEFAULT_TARGET_WORDS = 10;
 }

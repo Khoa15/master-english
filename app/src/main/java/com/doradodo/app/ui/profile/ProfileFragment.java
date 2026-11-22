@@ -25,6 +25,7 @@ import com.doradodo.app.utils.ZoneLabel;
 import com.doradodo.app.data.repository.UserTimeZone;
 import com.doradodo.app.data.local.entity.DailyStudyLogEntity;
 import com.doradodo.app.data.local.entity.UserEntity;
+import com.doradodo.app.data.local.entity.UserSettingsEntity;
 import com.doradodo.app.i18n.AppLanguages;
 import com.doradodo.app.service.reminder.ReminderScheduler;
 import com.doradodo.app.ui.common.TabFragment;
@@ -34,6 +35,8 @@ import com.doradodo.app.utils.CefrLevel;
 
 import java.time.LocalDate;
 import java.time.YearMonth;
+import java.util.ArrayList;
+import java.util.TreeSet;
 import java.time.Instant;
 import java.time.ZoneId;
 import java.time.format.TextStyle;
@@ -60,6 +63,10 @@ public class ProfileFragment extends TabFragment {
     private int learned;
     private Set<Integer> activeDays = new HashSet<>();
     private YearMonth month = YearMonth.now();
+    /** Daily goal in words, as saved in the learner's settings. */
+    private int targetWords = DEFAULT_TARGET_WORDS;
+
+    private static final int DEFAULT_TARGET_WORDS = UserSettingsEntity.DEFAULT_TARGET_WORDS;
 
     @Nullable
     @Override
@@ -114,6 +121,10 @@ public class ProfileFragment extends TabFragment {
         super.onViewCreated(view, savedInstanceState);
         viewModel = new ViewModelProvider(this).get(ProfileViewModel.class);
         vocabViewModel = new ViewModelProvider(this).get(VocabViewModel.class);
+        viewModel.settings().observe(getViewLifecycleOwner(), s -> {
+            targetWords = s == null ? DEFAULT_TARGET_WORDS : s.targetLearningWords;
+            bindPreferences();
+        });
         viewModel.user().observe(getViewLifecycleOwner(), u -> {
             user = u;
             bindIdentity();
@@ -408,19 +419,31 @@ public class ProfileFragment extends TabFragment {
         parent.addView(row, Ui.matchWidth());
     }
 
+    /** The fixed daily goals plus the current one, so a goal set elsewhere (e.g. 15) is still shown and checked. */
+    private List<Integer> goalOptions() {
+        TreeSet<Integer> options = new TreeSet<>();
+        for (int words : UserSettingsEntity.WORD_GOALS) {
+            options.add(words);
+        }
+        options.add(targetWords);
+        return new ArrayList<>(options);
+    }
+
     private void bindPreferences() {
         Context c = requireContext();
         preferences.removeAllViews();
-        View goal = infoRow(c, c.getString(R.string.prof_daily_goal), Ui.plural(c, R.plurals.plural_words, viewModel.dailyGoal()), true);
+        View goal = infoRow(c, c.getString(R.string.prof_daily_goal),
+                c.getString(R.string.goal_words_format, targetWords), true);
         goal.setOnClickListener(v -> {
             PopupMenu menu = new PopupMenu(c, v);
-            int[] goals = {10, 20, 30, 50};
-            for (int i = 0; i < goals.length; i++) {
-                menu.getMenu().add(0, goals[i], i, Ui.plural(c, R.plurals.plural_words, goals[i]));
+            List<Integer> options = goalOptions();
+            for (int i = 0; i < options.size(); i++) {
+                int words = options.get(i);
+                menu.getMenu().add(0, words, i, c.getString(R.string.goal_words_format, words));
             }
             menu.setOnMenuItemClickListener(item -> {
-                viewModel.setDailyGoal(item.getItemId());
-                bindPreferences();
+                // The Vocabulary daily goal card observes the same setting, so both update together.
+                viewModel.setTargetWords(item.getItemId());
                 return true;
             });
             menu.show();

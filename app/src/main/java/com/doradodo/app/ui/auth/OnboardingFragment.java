@@ -20,6 +20,7 @@ import com.google.android.material.button.MaterialButtonToggleGroup;
 import com.doradodo.app.MainActivity;
 import com.doradodo.app.R;
 import com.doradodo.app.i18n.AppLanguages;
+import com.doradodo.app.data.local.entity.UserSettingsEntity;
 import com.doradodo.app.data.local.prefs.OnboardingAnswers;
 import com.doradodo.app.databinding.FragmentOnboardingBinding;
 
@@ -73,8 +74,10 @@ public class OnboardingFragment extends Fragment {
             R.string.onboard_goal_abroad, R.string.onboard_goal_overseas, R.string.onboard_goal_travel,
             R.string.onboard_goal_chat};
 
-    private static final int[] MINUTE_BUTTONS = {R.id.min10, R.id.min20, R.id.min30, R.id.min45};
-    private static final int[] MINUTE_VALUES = {10, 20, 30, 45};
+    /** Daily word goals, the same list as Settings and Profile (UserSettingsEntity.WORD_GOALS). */
+    private static final int[] WORD_BUTTONS = {R.id.min5, R.id.min10, R.id.min15, R.id.min20,
+            R.id.min25, R.id.min30, R.id.min35, R.id.min40};
+    private static final int[] WORD_VALUES = UserSettingsEntity.WORD_GOALS;
 
     private static final int[] SKILL_BUTTONS = {R.id.skillGrammar, R.id.skillVocabulary, R.id.skillListening,
             R.id.skillReading, R.id.skillWriting, R.id.skillSpeaking};
@@ -231,7 +234,7 @@ public class OnboardingFragment extends Fragment {
                         viewModel.answers().goal, value -> viewModel.answers().goal = value);
                 break;
             case PAGE_FIRST_QUESTION + 3:
-                bindMinutes(page.findViewById(R.id.minutesGroup));
+                bindWords(page.findViewById(R.id.minutesGroup));
                 break;
             case PAGE_FIRST_QUESTION + 4:
                 bindSkills(page.findViewById(R.id.skillsGroup));
@@ -300,20 +303,20 @@ public class OnboardingFragment extends Fragment {
         });
     }
 
-    private void bindMinutes(MaterialButtonToggleGroup group) {
+    private void bindWords(MaterialButtonToggleGroup group) {
         OnboardingAnswers answers = viewModel.answers();
-        for (int i = 0; i < MINUTE_BUTTONS.length; i++) {
-            if (MINUTE_VALUES[i] == answers.dailyMinutes) {
-                group.check(MINUTE_BUTTONS[i]);
+        for (int i = 0; i < WORD_BUTTONS.length; i++) {
+            if (WORD_VALUES[i] == answers.dailyWords) {
+                group.check(WORD_BUTTONS[i]);
             }
         }
         group.addOnButtonCheckedListener((g, checkedId, isChecked) -> {
             if (!isChecked) {
                 return;
             }
-            for (int i = 0; i < MINUTE_BUTTONS.length; i++) {
-                if (MINUTE_BUTTONS[i] == checkedId) {
-                    answers.dailyMinutes = MINUTE_VALUES[i];
+            for (int i = 0; i < WORD_BUTTONS.length; i++) {
+                if (WORD_BUTTONS[i] == checkedId) {
+                    answers.dailyWords = WORD_VALUES[i];
                 }
             }
         });
@@ -351,7 +354,7 @@ public class OnboardingFragment extends Fragment {
         setText(page, R.id.readyWho, answers.role);
         setText(page, R.id.readyAge, answers.ageRange);
         setText(page, R.id.readyGoal, answers.goal);
-        setText(page, R.id.readyTime, getString(R.string.onboard_minutes_format, answers.dailyMinutes));
+        setText(page, R.id.readyTime, getString(R.string.goal_words_format, answers.dailyWords));
         setText(page, R.id.readyFocus, String.join(", ", answers.skills));
         setText(page, R.id.readyJob, answers.job);
     }

@@ -10,6 +10,7 @@ import androidx.lifecycle.ViewModel;
 
 import com.doradodo.app.data.local.entity.DailyStudyLogEntity;
 import com.doradodo.app.data.local.entity.UserEntity;
+import com.doradodo.app.data.local.entity.UserSettingsEntity;
 import com.doradodo.app.data.local.prefs.AppPreferences;
 import com.doradodo.app.data.repository.AuthRepository;
 import com.doradodo.app.data.repository.LanguageRepository;
@@ -33,11 +34,11 @@ public class ProfileViewModel extends ViewModel {
     public static final String COUNTRY = "country";
     public static final String GENDER = "gender";
     public static final String BIRTHDAY = "birthday";
-    public static final String DAILY_GOAL = "daily_goal";
 
     private final AppPreferences preferences;
     private final UserTimeZone timeZone;
     private final AuthRepository authRepository;
+    private final UserRepository userRepository;
     private final LanguageRepository languages;
     private final AppExecutors executors;
     private final SharedPreferences info;
@@ -55,6 +56,7 @@ public class ProfileViewModel extends ViewModel {
         this.executors = executors;
         this.preferences = preferences;
         this.authRepository = authRepository;
+        this.userRepository = userRepository;
         this.info = context.getSharedPreferences("profile_info", Context.MODE_PRIVATE);
         this.userId = preferences.getCurrentUserId() == null ? "" : preferences.getCurrentUserId();
         this.user = userRepository.observeUser(userId);
@@ -123,12 +125,14 @@ public class ProfileViewModel extends ViewModel {
         info.edit().putString(key, value).apply();
     }
 
-    public int dailyGoal() {
-        return info.getInt(DAILY_GOAL, 20);
+    /** The learner's settings; the daily goal (target minutes) lives here, shared with the Vocabulary card. */
+    public LiveData<UserSettingsEntity> settings() {
+        return userRepository.observeSettings(userId);
     }
 
-    public void setDailyGoal(int words) {
-        info.edit().putInt(DAILY_GOAL, words).apply();
+    /** Saves the daily goal in words; runs off the main thread. */
+    public void setTargetWords(int words) {
+        userRepository.saveTargetWords(userId, words);
     }
 
     public UserTimeZone timeZone() {

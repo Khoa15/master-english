@@ -34,9 +34,7 @@
     <string name="onboard_goal_travel">आत्मविश्वास से यात्रा करना</string>
     <string name="onboard_goal_chat">दोस्तों और परिवार से बातचीत</string>
     <string name="onboard_time_title">आप हर दिन कितना समय दे सकते हैं?</string>
-    <string name="onboard_time_body">रोज़ दस मिनट भी तेज़ी से जुड़ते हैं।</string>
-    <string name="onboard_time_45">45 मिनट या अधिक</string>
-    <string name="onboard_minutes_format">%1$d मिनट</string>
+    <string name="onboard_time_body">रोज़ सिर्फ़ दस शब्द भी जल्दी जुड़ जाते हैं।</string>
     <string name="onboard_skills_title">आप कौन से कौशल बढ़ाना चाहते हैं?</string>
     <string name="onboard_skills_body">अधिकतम तीन चुनें। आप इसे बाद में बदल सकते हैं।</string>
     <string name="onboard_skill_grammar">व्याकरण</string>
@@ -82,9 +80,6 @@
     <string name="sync_failed">सिंक नहीं हो सका। अपना कनेक्शन जांचें और फिर कोशिश करें।</string>
     <string name="profile_notification_denied">अनुस्मारक पाने के लिए सूचनाओं की अनुमति दें।</string>
     <string name="profile_reminder_time_title">अनुस्मारक का समय चुनें</string>
-    <string name="profile_minutes_5">5 मिनट</string>
-    <string name="profile_minutes_10">10 मिनट</string>
-    <string name="profile_minutes_15">15 मिनट</string>
     <string name="settings_title">सेटिंग्स</string>
     <string name="settings_section_reminders">अनुस्मारक और ध्वनि</string>
     <string name="settings_section_account">खाता</string>
@@ -361,9 +356,6 @@
     <string name="an_top_level">सर्वोच्च स्तर</string>
     <string name="auth_invalid_email">मान्य ईमेल पता दर्ज करें</string>
     <string name="auth_short_password">पासवर्ड कम से कम 6 अक्षर का होना चाहिए</string>
-    <string name="onboard_time_10">10 मिनट</string>
-    <string name="onboard_time_20">20 मिनट</string>
-    <string name="onboard_time_30">30 मिनट</string>
     <string name="prof_time_zone">समय क्षेत्र</string>
     <string name="prof_tz_pick">समय क्षेत्र चुनें</string>
     <string name="prof_tz_auto">स्वचालित (डिवाइस के अनुसार)</string>
@@ -467,4 +459,17 @@
         <item quantity="one">%1$d सितारा</item>
         <item quantity="other">%1$d सितारे</item>
     </plurals>
+    <string name="vocab_goal_words">%1$d / %2$d शब्द</string>
+    <string name="goal_words_format">%1$d शब्द</string>
+    <string name="profile_words_5">5 शब्द</string>
+    <string name="profile_words_10">10 शब्द</string>
+    <string name="profile_words_15">15 शब्द</string>
+    <string name="onboard_words_5">5 शब्द</string>
+    <string name="onboard_words_10">10 शब्द</string>
+    <string name="onboard_words_15">15 शब्द</string>
+    <string name="onboard_words_20">20 शब्द</string>
+    <string name="onboard_words_25">25 शब्द</string>
+    <string name="onboard_words_30">30 शब्द</string>
+    <string name="onboard_words_35">35 शब्द</string>
+    <string name="onboard_words_40">40 शब्द</string>
 </resources>

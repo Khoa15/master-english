@@ -101,6 +101,10 @@ public class UserRepository {
         executors.diskIO().execute(() -> userDao.setTargetLearningMinutes(userId, minutes));
     }
 
+    public void saveTargetWords(String userId, int words) {
+        executors.diskIO().execute(() -> userDao.setTargetLearningWords(userId, words));
+    }
+
     public void updateDisplayName(String userId, String displayName) {
         executors.diskIO().execute(() ->
                 userDao.updateProfile(userId, displayName, null, null, System.currentTimeMillis()));

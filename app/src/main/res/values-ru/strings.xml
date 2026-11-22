@@ -34,9 +34,7 @@
     <string name="onboard_goal_travel">Путешествовать уверенно</string>
     <string name="onboard_goal_chat">Общаться с друзьями и семьёй</string>
     <string name="onboard_time_title">Сколько времени вы готовы уделять в день?</string>
-    <string name="onboard_time_body">Даже десять минут в день быстро дают результат.</string>
-    <string name="onboard_time_45">45 минут и более</string>
-    <string name="onboard_minutes_format">%1$d мин</string>
+    <string name="onboard_time_body">Даже десять слов в день быстро складываются.</string>
     <string name="onboard_skills_title">Какие навыки вы хотите развивать?</string>
     <string name="onboard_skills_body">Выберите до трёх. Позже это можно изменить.</string>
     <string name="onboard_skill_grammar">Грамматика</string>
@@ -82,9 +80,6 @@
     <string name="sync_failed">Не удалось синхронизировать. Проверьте соединение и повторите.</string>
     <string name="profile_notification_denied">Разрешите уведомления, чтобы получать напоминания.</string>
     <string name="profile_reminder_time_title">Выберите время напоминания</string>
-    <string name="profile_minutes_5">5 мин</string>
-    <string name="profile_minutes_10">10 мин</string>
-    <string name="profile_minutes_15">15 мин</string>
     <string name="settings_title">Настройки</string>
     <string name="settings_section_reminders">Напоминания и звук</string>
     <string name="settings_section_account">Аккаунт</string>
@@ -361,9 +356,6 @@
     <string name="an_top_level">Высший уровень</string>
     <string name="auth_invalid_email">Введите корректный адрес почты</string>
     <string name="auth_short_password">Пароль должен содержать не менее 6 символов</string>
-    <string name="onboard_time_10">10 минут</string>
-    <string name="onboard_time_20">20 минут</string>
-    <string name="onboard_time_30">30 минут</string>
     <string name="prof_time_zone">Часовой пояс</string>
     <string name="prof_tz_pick">Выберите часовой пояс</string>
     <string name="prof_tz_auto">Автоматически (устройство)</string>
@@ -473,4 +465,17 @@
         <item quantity="many">%1$d звёзд</item>
         <item quantity="other">%1$d звезды</item>
     </plurals>
+    <string name="vocab_goal_words">%1$d / %2$d слов</string>
+    <string name="goal_words_format">%1$d слов</string>
+    <string name="profile_words_5">5 слов</string>
+    <string name="profile_words_10">10 слов</string>
+    <string name="profile_words_15">15 слов</string>
+    <string name="onboard_words_5">5 слов</string>
+    <string name="onboard_words_10">10 слов</string>
+    <string name="onboard_words_15">15 слов</string>
+    <string name="onboard_words_20">20 слов</string>
+    <string name="onboard_words_25">25 слов</string>
+    <string name="onboard_words_30">30 слов</string>
+    <string name="onboard_words_35">35 слов</string>
+    <string name="onboard_words_40">40 слов</string>
 </resources>

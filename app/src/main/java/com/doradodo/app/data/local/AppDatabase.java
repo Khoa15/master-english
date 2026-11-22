@@ -69,7 +69,7 @@ import com.doradodo.app.data.local.entity.WordSenseEntity;
                 LevelEntity.class,
                 EntTextEntity.class
         },
-        version = 9,
+        version = 10,
         exportSchema = true)
 @TypeConverters(Converters.class)
 public abstract class AppDatabase extends RoomDatabase {
